@@ -107,4 +107,12 @@
         <item name="backgroundTint">@color/accent</item>
         <item name="tint">@color/text_primary</item>
     </style>
+    
+    <!-- Rounded Dialog Theme -->
+    <style name="RoundedDialogTheme" parent="Theme.Material3.DayNight.Dialog">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowMinWidthMajor">90%</item>
+        <item name="android:windowMinWidthMinor">90%</item>
+    </style>
 </resources>

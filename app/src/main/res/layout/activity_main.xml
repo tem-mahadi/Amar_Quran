@@ -24,7 +24,7 @@
             app:titleTextColor="@color/text_on_primary">
 
             <LinearLayout
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
@@ -37,13 +37,25 @@
                     app:tint="@color/accent" />
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_weight="1"
                     android:layout_marginStart="8dp"
                     android:text="@string/app_name"
                     android:textColor="@color/text_on_primary"
                     android:textSize="20sp"
                     android:textStyle="bold" />
+
+                <!-- About/Info Button -->
+                <ImageButton
+                    android:id="@+id/btnAbout"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_info"
+                    android:contentDescription="@string/about"
+                    app:tint="@color/text_on_primary" />
 
             </LinearLayout>
 

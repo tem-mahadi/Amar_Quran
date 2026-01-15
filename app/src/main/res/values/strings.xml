@@ -80,4 +80,18 @@
     <string name="otp_sent_message">আপনার মোবাইলে 6 সংখ্যার OTP পাঠানো হয়েছে</string>
     <string name="verify_otp">যাচাই করুন</string>
     <string name="bdapps_powered">Powered by BdApps</string>
+    
+    <!-- About/Credit -->
+    <string name="about_title">আমার কুরআন</string>
+    <string name="about_version">সংস্করণ 1.0</string>
+    <string name="about_developer">ডেভেলপার</string>
+    <string name="about_developer_name">Hasan Al Mahadi</string>
+    <string name="about_student">RUET CSE Department</string>
+    <string name="about_email">mahadi4uruetcse21@gmail.com</string>
+    <string name="about_made_with">Made with ❤️ for the Ummah</string>
+    <string name="about_description">পবিত্র কুরআন পড়ুন, শুনুন এবং বাংলা অনুবাদ সহ বুঝুন।</string>
+    <string name="about_dedication_label">উৎসর্গ</string>
+    <string name="about_dedication">আমার প্রিয় মা-কে, যাঁকে আমি সবচেয়ে বেশি ভালোবাসি ❤️</string>
+    <string name="about_dua">জাযাকাল্লাহু খাইরান</string>
+    <string name="about_close">বন্ধ করুন</string>
 </resources>

@@ -7,6 +7,7 @@ import android.text.TextWatcher
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import androidx.activity.viewModels
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -60,6 +61,30 @@ class MainActivity : AppCompatActivity() {
     private fun setupToolbar() {
         setSupportActionBar(binding.toolbar)
         supportActionBar?.setDisplayShowTitleEnabled(false)
+        
+        // About button click listener
+        binding.btnAbout.setOnClickListener {
+            showAboutDialog()
+        }
+    }
+    
+    /**
+     * Show About Dialog with developer credit
+     */
+    private fun showAboutDialog() {
+        val dialogView = layoutInflater.inflate(R.layout.dialog_about, null)
+        
+        val dialog = AlertDialog.Builder(this, R.style.RoundedDialogTheme)
+            .setView(dialogView)
+            .create()
+        
+        // Make the dialog background transparent for rounded corners
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+        
+        // Dismiss on outside click
+        dialog.setCanceledOnTouchOutside(true)
+        
+        dialog.show()
     }
     
     /**
