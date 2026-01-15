@@ -1,0 +1,207 @@
+package com.temmahadi.amarquran
+
+import android.content.Intent
+import android.os.Bundle
+import android.view.View
+import androidx.activity.viewModels
+import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.temmahadi.amarquran.data.local.QuranDatabase
+import com.temmahadi.amarquran.data.model.Resource
+import com.temmahadi.amarquran.data.model.Surah
+import com.temmahadi.amarquran.data.remote.RetrofitClient
+import com.temmahadi.amarquran.data.repository.QuranRepository
+import com.temmahadi.amarquran.databinding.ActivityMainBinding
+import com.temmahadi.amarquran.ui.SurahDetailActivity
+import com.temmahadi.amarquran.ui.adapter.SurahAdapter
+import com.temmahadi.amarquran.ui.viewmodel.SurahListViewModel
+
+/**
+ * Main Activity - Displays list of all 114 Surahs
+ * Entry point of the application
+ */
+class MainActivity : AppCompatActivity() {
+    
+    private lateinit var binding: ActivityMainBinding
+    
+    // Initialize ViewModel with factory
+    private val viewModel: SurahListViewModel by viewModels {
+        val database = QuranDatabase.getInstance(applicationContext)
+        val repository = QuranRepository(
+            RetrofitClient.quranApiService,
+            database.surahDao()
+        )
+        SurahListViewModel.Factory(repository)
+    }
+    
+    private lateinit var surahAdapter: SurahAdapter
+    
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        
+        setupToolbar()
+        setupRecyclerView()
+        setupSwipeRefresh()
+        setupRetryButton()
+        observeViewModel()
+    }
+    
+    /**
+     * Setup toolbar
+     */
+    private fun setupToolbar() {
+        setSupportActionBar(binding.toolbar)
+        supportActionBar?.setDisplayShowTitleEnabled(false)
+    }
+    
+    /**
+     * Setup RecyclerView with adapter
+     */
+    private fun setupRecyclerView() {
+        surahAdapter = SurahAdapter { surah ->
+            onSurahClick(surah)
+        }
+        
+        binding.rvSurahList.apply {
+            layoutManager = LinearLayoutManager(this@MainActivity)
+            adapter = surahAdapter
+            setHasFixedSize(true)
+            
+            // Optimize for performance on low-end devices
+            setItemViewCacheSize(20)
+        }
+    }
+    
+    /**
+     * Setup pull-to-refresh
+     */
+    private fun setupSwipeRefresh() {
+        binding.swipeRefresh.apply {
+            setColorSchemeResources(
+                R.color.primary,
+                R.color.accent,
+                R.color.primary_dark
+            )
+            setOnRefreshListener {
+                surahAdapter.resetAnimations()
+                viewModel.refreshSurahs()
+            }
+        }
+    }
+    
+    /**
+     * Setup retry button for error state
+     */
+    private fun setupRetryButton() {
+        binding.btnRetry.setOnClickListener {
+            viewModel.loadSurahs()
+        }
+    }
+    
+    /**
+     * Observe ViewModel LiveData
+     */
+    private fun observeViewModel() {
+        viewModel.surahList.observe(this) { resource ->
+            when (resource) {
+                is Resource.Loading -> {
+                    showLoading(resource.data.isNullOrEmpty())
+                    // Show cached data while loading if available
+                    resource.data?.let { surahs ->
+                        if (surahs.isNotEmpty()) {
+                            surahAdapter.submitList(surahs)
+                        }
+                    }
+                }
+                is Resource.Success -> {
+                    hideLoading()
+                    resource.data?.let { surahs ->
+                        surahAdapter.submitList(surahs)
+                        showContent()
+                    }
+                }
+                is Resource.Error -> {
+                    hideLoading()
+                    resource.data?.let { surahs ->
+                        // Show cached data with error message
+                        if (surahs.isNotEmpty()) {
+                            surahAdapter.submitList(surahs)
+                            showContent()
+                            showErrorSnackbar(resource.message ?: getString(R.string.error_unknown))
+                        } else {
+                            showError(resource.message ?: getString(R.string.error_unknown))
+                        }
+                    } ?: run {
+                        showError(resource.message ?: getString(R.string.error_unknown))
+                    }
+                }
+            }
+        }
+    }
+    
+    /**
+     * Handle Surah item click
+     */
+    private fun onSurahClick(surah: Surah) {
+        val intent = Intent(this, SurahDetailActivity::class.java).apply {
+            putExtra(SurahDetailActivity.EXTRA_SURAH_NUMBER, surah.number)
+            putExtra(SurahDetailActivity.EXTRA_SURAH_NAME_ARABIC, surah.name)
+            putExtra(SurahDetailActivity.EXTRA_SURAH_NAME_ENGLISH, surah.englishName)
+        }
+        startActivity(intent)
+        // Subtle slide animation
+        overridePendingTransition(android.R.anim.slide_in_left, android.R.anim.fade_out)
+    }
+    
+    /**
+     * Show loading state
+     */
+    private fun showLoading(showFullLoader: Boolean) {
+        binding.swipeRefresh.isRefreshing = true
+        if (showFullLoader) {
+            binding.loadingLayout.visibility = View.VISIBLE
+            binding.rvSurahList.visibility = View.GONE
+            binding.errorLayout.visibility = View.GONE
+        }
+    }
+    
+    /**
+     * Hide loading state
+     */
+    private fun hideLoading() {
+        binding.swipeRefresh.isRefreshing = false
+        binding.loadingLayout.visibility = View.GONE
+    }
+    
+    /**
+     * Show content (RecyclerView)
+     */
+    private fun showContent() {
+        binding.rvSurahList.visibility = View.VISIBLE
+        binding.loadingLayout.visibility = View.GONE
+        binding.errorLayout.visibility = View.GONE
+    }
+    
+    /**
+     * Show error state
+     */
+    private fun showError(message: String) {
+        binding.errorLayout.visibility = View.VISIBLE
+        binding.tvErrorMessage.text = message
+        binding.rvSurahList.visibility = View.GONE
+        binding.loadingLayout.visibility = View.GONE
+    }
+    
+    /**
+     * Show error as Snackbar when data is available
+     */
+    private fun showErrorSnackbar(message: String) {
+        com.google.android.material.snackbar.Snackbar.make(
+            binding.coordinatorLayout,
+            message,
+            com.google.android.material.snackbar.Snackbar.LENGTH_LONG
+        ).show()
+    }
+}

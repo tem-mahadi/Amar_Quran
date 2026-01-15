@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App Name -->
+    <string name="app_name">আমার কুরআন</string>
+    <string name="app_name_english">Amar Quran</string>
+    
+    <!-- Bismillah -->
+    <string name="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</string>
+    <string name="bismillah_translation">পরম করুণাময় অতি দয়ালু আল্লাহর নামে</string>
+    
+    <!-- Navigation -->
+    <string name="surah_list">সূরা তালিকা</string>
+    <string name="surah_detail">সূরা বিবরণ</string>
+    <string name="back">পিছনে</string>
+    
+    <!-- Loading States -->
+    <string name="loading">লোড হচ্ছে…</string>
+    <string name="loading_surahs">সূরা লোড হচ্ছে…</string>
+    <string name="loading_ayahs">আয়াত লোড হচ্ছে…</string>
+    
+    <!-- Error Messages -->
+    <string name="error">ত্রুটি</string>
+    <string name="error_network">ইন্টারনেট সংযোগ নেই। অনুগ্রহ করে আবার চেষ্টা করুন।</string>
+    <string name="error_server">সার্ভারে সমস্যা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।</string>
+    <string name="error_unknown">কিছু ভুল হয়েছে। আবার চেষ্টা করুন।</string>
+    <string name="error_no_data">কোনো তথ্য পাওয়া যায়নি।</string>
+    <string name="retry">আবার চেষ্টা করুন</string>
+    
+    <!-- Surah Info -->
+    <string name="ayah_count">%s আয়াত</string>
+    <string name="meccan">মক্কী</string>
+    <string name="medinan">মাদানী</string>
+    
+    <!-- Audio Player -->
+    <string name="play">চালান</string>
+    <string name="pause">বিরতি</string>
+    <string name="stop">থামুন</string>
+    <string name="next">পরবর্তী</string>
+    <string name="previous">পূর্ববর্তী</string>
+    <string name="now_playing">এখন চলছে</string>
+    <string name="ayah_number">আয়াত %s</string>
+    <string name="audio_loading">অডিও লোড হচ্ছে…</string>
+    
+    <!-- Accessibility -->
+    <string name="surah_number_format">সূরা নম্বর %s</string>
+    <string name="ayah_number_format">আয়াত নম্বর %s</string>
+    <string name="play_surah">সূরা চালান</string>
+    <string name="play_ayah">আয়াত চালান</string>
+    
+    <!-- Settings -->
+    <string name="settings">সেটিংস</string>
+    <string name="about">সম্পর্কে</string>
+    <string name="dark_mode">ডার্ক মোড</string>
+    
+    <!-- Content Descriptions -->
+    <string name="quran_icon">কুরআন আইকন</string>
+    <string name="error_icon">ত্রুটি আইকন</string>
+</resources>

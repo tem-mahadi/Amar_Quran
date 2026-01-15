@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Islamic Color Palette - Dark Mode -->
+    <color name="primary">#80CBC4</color>
+    <color name="primary_dark">#00695C</color>
+    <color name="primary_light">#B2DFDB</color>
+    <color name="primary_variant">#4DB6AC</color>
+    
+    <!-- Accent Colors -->
+    <color name="accent">#FFD54F</color>
+    <color name="accent_dark">#D4AF37</color>
+    <color name="accent_light">#FFECB3</color>
+    
+    <!-- Background Colors - Dark Mode -->
+    <color name="background">#121212</color>
+    <color name="surface">#1E1E1E</color>
+    <color name="card_background">#2D2D2D</color>
+    <color name="playing_highlight">#1B3D1E</color>
+    
+    <!-- Text Colors - Dark Mode -->
+    <color name="text_primary">#EEEEEE</color>
+    <color name="text_secondary">#BDBDBD</color>
+    <color name="text_arabic">#A5D6A7</color>
+    <color name="text_bangla">#B0BEC5</color>
+    <color name="text_on_primary">#000000</color>
+    
+    <!-- Surah Number Circle -->
+    <color name="surah_number_bg">#1B3D33</color>
+    <color name="surah_number_text">#80CBC4</color>
+    
+    <!-- Status Colors -->
+    <color name="error">#EF5350</color>
+    <color name="success">#66BB6A</color>
+    <color name="warning">#FFB74D</color>
+    
+    <!-- Divider -->
+    <color name="divider">#424242</color>
+    
+    <!-- Bismillah gradient colors -->
+    <color name="bismillah_start">#004D40</color>
+    <color name="bismillah_end">#00251A</color>
+</resources>
