@@ -52,6 +52,20 @@
                 android:value=".MainActivity" />
         </activity>
         
+        <!-- BdApps Mobile Number Activity -->
+        <activity
+            android:name=".BdApps_Backend.MobileNumberActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AmarQuran" />
+        
+        <!-- BdApps OTP Activity -->
+        <activity
+            android:name=".BdApps_Backend.OTPActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AmarQuran" />
+        
     </application>
 
 </manifest>

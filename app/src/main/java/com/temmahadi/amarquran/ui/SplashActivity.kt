@@ -7,11 +7,13 @@ import android.os.Looper
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.temmahadi.amarquran.MainActivity
+import com.temmahadi.amarquran.BdApps_Backend.MobileNumberActivity
+import com.temmahadi.amarquran.BdApps_Backend.SubscriptionManager
 import com.temmahadi.amarquran.databinding.ActivitySplashBinding
 
 /**
  * Splash Screen Activity
- * Shows elegant Islamic branding before navigating to MainActivity
+ * Shows elegant Islamic branding before navigating to MainActivity or MobileNumberActivity
  */
 class SplashActivity : AppCompatActivity() {
     
@@ -25,10 +27,29 @@ class SplashActivity : AppCompatActivity() {
         binding = ActivitySplashBinding.inflate(layoutInflater)
         setContentView(binding.root)
         
-        // Navigate to MainActivity after short delay
+        // Navigate after short delay with subscription check
         Handler(Looper.getMainLooper()).postDelayed({
-            navigateToMain()
+            checkSubscriptionAndNavigate()
         }, SPLASH_DURATION)
+    }
+    
+    /**
+     * Check subscription status and navigate accordingly
+     */
+    private fun checkSubscriptionAndNavigate() {
+        try {
+            if (SubscriptionManager.isSubscribed(this)) {
+                // User is already subscribed, go directly to main activity
+                navigateToMain()
+            } else {
+                // User is not subscribed, go to mobile number activity for login
+                navigateToLogin()
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+            // Fallback: go to MainActivity if there's any error
+            navigateToMain()
+        }
     }
     
     /**
@@ -46,7 +67,22 @@ class SplashActivity : AppCompatActivity() {
         finish()
     }
     
+    /**
+     * Navigate to MobileNumberActivity for BdApps subscription
+     */
+    private fun navigateToLogin() {
+        val intent = Intent(this, MobileNumberActivity::class.java)
+        startActivity(intent)
+        
+        // Fade transition
+        @Suppress("DEPRECATION")
+        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
+        
+        // Close splash activity so user can't go back to it
+        finish()
+    }
+    
     companion object {
-        private const val SPLASH_DURATION = 2000L // 1.2 seconds
+        private const val SPLASH_DURATION = 1200L // 1.2 seconds
     }
 }
