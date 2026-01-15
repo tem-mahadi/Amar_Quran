@@ -79,6 +79,53 @@
 
         </LinearLayout>
 
+        <!-- Ayah Search Bar -->
+        <LinearLayout
+            android:id="@+id/ayahSearchContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_search_bar"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="12dp"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="2dp">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_search"
+                android:contentDescription="@string/search_icon"
+                app:tint="@color/text_secondary" />
+
+            <EditText
+                android:id="@+id/etAyahSearch"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:background="@android:color/transparent"
+                android:hint="@string/search_ayah_hint"
+                android:inputType="number"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_secondary"
+                android:textSize="14sp"
+                android:maxLines="1"
+                android:imeOptions="actionGo" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnGoToAyah"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="@string/go_to_ayah"
+                android:textSize="12sp"
+                app:backgroundTint="@color/primary"
+                app:cornerRadius="18dp"
+                android:paddingHorizontal="12dp" />
+
+        </LinearLayout>
+
     </com.google.android.material.appbar.AppBarLayout>
 
     <!-- Main Content -->

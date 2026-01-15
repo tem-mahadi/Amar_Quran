@@ -6,7 +6,18 @@
     
     <!-- Bismillah -->
     <string name="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</string>
+    <string name="bismillah_splash">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</string>
     <string name="bismillah_translation">পরম করুণাময় অতি দয়ালু আল্লাহর নামে</string>
+    
+    <!-- Splash Screen -->
+    <string name="app_subtitle">পবিত্র কুরআন — তিলাওয়াত ও অনুবাদ</string>
+    <string name="app_tagline">হৃদয়ে কুরআন • জীবনে নূর</string>
+    
+    <!-- Search -->
+    <string name="search_surah_hint">সূরা খুঁজুন (নাম বা নম্বর)…</string>
+    <string name="search_ayah_hint">আয়াত নম্বর লিখুন…</string>
+    <string name="no_results">কোনো ফলাফল পাওয়া যায়নি</string>
+    <string name="go_to_ayah">যান</string>
     
     <!-- Navigation -->
     <string name="surah_list">সূরা তালিকা</string>
@@ -55,4 +66,6 @@
     <!-- Content Descriptions -->
     <string name="quran_icon">কুরআন আইকন</string>
     <string name="error_icon">ত্রুটি আইকন</string>
+    <string name="search_icon">অনুসন্ধান আইকন</string>
+    <string name="clear_search">অনুসন্ধান মুছুন</string>
 </resources>

@@ -2,9 +2,13 @@ package com.temmahadi.amarquran
 
 import android.content.Intent
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.View
+import android.view.inputmethod.EditorInfo
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.temmahadi.amarquran.data.local.QuranDatabase
 import com.temmahadi.amarquran.data.model.Resource
@@ -35,6 +39,7 @@ class MainActivity : AppCompatActivity() {
     }
     
     private lateinit var surahAdapter: SurahAdapter
+    private var allSurahs: List<Surah> = emptyList()
     
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -45,6 +50,7 @@ class MainActivity : AppCompatActivity() {
         setupRecyclerView()
         setupSwipeRefresh()
         setupRetryButton()
+        setupSearch()
         observeViewModel()
     }
     
@@ -101,6 +107,79 @@ class MainActivity : AppCompatActivity() {
     }
     
     /**
+     * Setup search functionality
+     */
+    private fun setupSearch() {
+        // Text change listener for real-time search
+        binding.etSearch.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                val query = s?.toString()?.trim() ?: ""
+                filterSurahs(query)
+                binding.ivClearSearch.isVisible = query.isNotEmpty()
+            }
+            
+            override fun afterTextChanged(s: Editable?) {}
+        })
+        
+        // Handle keyboard search action
+        binding.etSearch.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                // Hide keyboard
+                val imm = getSystemService(INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager
+                imm.hideSoftInputFromWindow(binding.etSearch.windowToken, 0)
+                true
+            } else {
+                false
+            }
+        }
+        
+        // Clear search button
+        binding.ivClearSearch.setOnClickListener {
+            binding.etSearch.setText("")
+            binding.etSearch.clearFocus()
+            // Hide keyboard
+            val imm = getSystemService(INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager
+            imm.hideSoftInputFromWindow(binding.etSearch.windowToken, 0)
+        }
+    }
+    
+    /**
+     * Filter surahs based on search query
+     * Supports searching by: Surah number, Arabic name, English name, English name translation
+     */
+    private fun filterSurahs(query: String) {
+        if (query.isEmpty()) {
+            surahAdapter.submitList(allSurahs)
+            binding.noResultsLayout.visibility = View.GONE
+            binding.rvSurahList.visibility = View.VISIBLE
+            return
+        }
+        
+        val filteredList = allSurahs.filter { surah ->
+            // Search by number
+            surah.number.toString() == query ||
+            // Search by Arabic name
+            surah.name.contains(query, ignoreCase = true) ||
+            // Search by English name
+            surah.englishName.contains(query, ignoreCase = true) ||
+            // Search by English name translation (meaning)
+            surah.englishNameTranslation.contains(query, ignoreCase = true)
+        }
+        
+        surahAdapter.submitList(filteredList)
+        
+        if (filteredList.isEmpty()) {
+            binding.noResultsLayout.visibility = View.VISIBLE
+            binding.rvSurahList.visibility = View.GONE
+        } else {
+            binding.noResultsLayout.visibility = View.GONE
+            binding.rvSurahList.visibility = View.VISIBLE
+        }
+    }
+    
+    /**
      * Observe ViewModel LiveData
      */
     private fun observeViewModel() {
@@ -118,7 +197,14 @@ class MainActivity : AppCompatActivity() {
                 is Resource.Success -> {
                     hideLoading()
                     resource.data?.let { surahs ->
-                        surahAdapter.submitList(surahs)
+                        allSurahs = surahs
+                        // Apply current search filter if any
+                        val currentQuery = binding.etSearch.text?.toString()?.trim() ?: ""
+                        if (currentQuery.isNotEmpty()) {
+                            filterSurahs(currentQuery)
+                        } else {
+                            surahAdapter.submitList(surahs)
+                        }
                         showContent()
                     }
                 }
@@ -182,6 +268,7 @@ class MainActivity : AppCompatActivity() {
         binding.rvSurahList.visibility = View.VISIBLE
         binding.loadingLayout.visibility = View.GONE
         binding.errorLayout.visibility = View.GONE
+        binding.noResultsLayout.visibility = View.GONE
     }
     
     /**

@@ -13,26 +13,33 @@
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@drawable/quran"
         android:label="@string/app_name"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:roundIcon="@drawable/quran"
         android:supportsRtl="true"
         android:theme="@style/Theme.AmarQuran"
         android:hardwareAccelerated="true"
         android:largeHeap="false"
         tools:targetApi="31">
         
-        <!-- Main Activity - Surah List -->
+        <!-- Splash Activity - App Entry Point -->
         <activity
-            android:name=".MainActivity"
+            android:name=".ui.SplashActivity"
             android:exported="true"
             android:screenOrientation="portrait"
-            android:launchMode="singleTop">
+            android:theme="@style/Theme.AmarQuran.Splash">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        
+        <!-- Main Activity - Surah List -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:launchMode="singleTop" />
         
         <!-- Surah Detail Activity -->
         <activity

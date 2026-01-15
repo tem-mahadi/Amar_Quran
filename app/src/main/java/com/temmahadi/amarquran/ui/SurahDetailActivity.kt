@@ -2,6 +2,9 @@ package com.temmahadi.amarquran.ui
 
 import android.os.Bundle
 import android.view.View
+import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputMethodManager
+import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -44,6 +47,7 @@ class SurahDetailActivity : AppCompatActivity() {
     
     private lateinit var ayahAdapter: AyahAdapter
     private var surahNumber: Int = 1
+    private var totalAyahs: Int = 0
     
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -60,6 +64,7 @@ class SurahDetailActivity : AppCompatActivity() {
         setupRecyclerView()
         setupAudioControls()
         setupRetryButton()
+        setupAyahSearch()
         observeViewModel()
         
         // Load surah details
@@ -145,6 +150,75 @@ class SurahDetailActivity : AppCompatActivity() {
     }
     
     /**
+     * Setup ayah search functionality
+     */
+    private fun setupAyahSearch() {
+        // Go to ayah button
+        binding.btnGoToAyah.setOnClickListener {
+            goToAyahFromSearch()
+        }
+        
+        // Handle keyboard go action
+        binding.etAyahSearch.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId == EditorInfo.IME_ACTION_GO) {
+                goToAyahFromSearch()
+                true
+            } else {
+                false
+            }
+        }
+    }
+    
+    /**
+     * Navigate to the ayah entered in search
+     */
+    private fun goToAyahFromSearch() {
+        val ayahNumberText = binding.etAyahSearch.text?.toString()?.trim()
+        
+        if (ayahNumberText.isNullOrEmpty()) {
+            showErrorSnackbar("আয়াত নম্বর লিখুন")
+            return
+        }
+        
+        val ayahNumber = ayahNumberText.toIntOrNull()
+        
+        if (ayahNumber == null || ayahNumber < 1) {
+            showErrorSnackbar("সঠিক আয়াত নম্বর লিখুন")
+            return
+        }
+        
+        if (totalAyahs > 0 && ayahNumber > totalAyahs) {
+            showErrorSnackbar("এই সূরায় ${totalAyahs.toBanglaNumber()} আয়াত আছে")
+            return
+        }
+        
+        // Hide keyboard
+        hideKeyboard()
+        
+        // Scroll to the ayah
+        scrollToAyah(ayahNumber)
+        
+        // Clear the search field
+        binding.etAyahSearch.setText("")
+        
+        // Show toast confirmation
+        Toast.makeText(
+            this,
+            "আয়াত ${ayahNumber.toBanglaNumber()} এ যাচ্ছি",
+            Toast.LENGTH_SHORT
+        ).show()
+    }
+    
+    /**
+     * Hide keyboard
+     */
+    private fun hideKeyboard() {
+        val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
+        imm.hideSoftInputFromWindow(binding.etAyahSearch.windowToken, 0)
+        binding.etAyahSearch.clearFocus()
+    }
+    
+    /**
      * Observe ViewModel LiveData
      */
     private fun observeViewModel() {
@@ -199,6 +273,9 @@ class SurahDetailActivity : AppCompatActivity() {
         binding.tvSurahNameArabic.text = result.surahNameArabic
         binding.tvSurahNameEnglish.text = result.surahNameEnglish
         binding.tvSurahInfo.text = "${result.getRevelationTypeBangla()} • ${result.totalAyahs.toBanglaNumber()} আয়াত"
+        
+        // Store total ayahs for search validation
+        totalAyahs = result.totalAyahs
         
         // Submit ayahs to adapter
         ayahAdapter.submitList(result.ayahs)

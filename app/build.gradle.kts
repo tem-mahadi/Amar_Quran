@@ -74,6 +74,9 @@ dependencies {
     implementation(libs.recyclerview)
     implementation(libs.cardview)
     
+    // Splash Screen (Android 12+ compatible)
+    implementation("androidx.core:core-splashscreen:1.0.1")
+    
     // Testing
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

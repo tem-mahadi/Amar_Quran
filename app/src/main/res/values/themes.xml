@@ -28,6 +28,16 @@
 
     <style name="Theme.AmarQuran" parent="Base.Theme.AmarQuran" />
     
+    <!-- Splash Screen Theme -->
+    <style name="Theme.AmarQuran.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/primary_dark</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/quran</item>
+        <item name="postSplashScreenTheme">@style/Theme.AmarQuran</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowTranslucentStatus">true</item>
+        <item name="android:windowTranslucentNavigation">true</item>
+    </style>
+    
     <!-- Toolbar style -->
     <style name="Theme.AmarQuran.Toolbar" parent="Widget.Material3.Toolbar">
         <item name="android:background">@color/primary</item>
