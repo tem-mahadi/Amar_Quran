@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="8dp"
+    android:layout_marginVertical="6dp"
+    android:clickable="true"
+    android:focusable="true"
+    app:cardBackgroundColor="@color/card_background"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="2dp"
+    app:rippleColor="@color/primary_light">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Top Row - Number and Share Button -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <!-- Number Badge -->
+            <FrameLayout
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:background="@drawable/bg_ayah_number">
+
+                <TextView
+                    android:id="@+id/tvAyahNumber"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:textColor="@color/primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    tools:text="1" />
+
+            </FrameLayout>
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <!-- Share/Create Card Button -->
+            <ImageView
+                android:id="@+id/btnShareAyah"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="@drawable/bg_ayah_number"
+                android:contentDescription="@string/create_ayah_card"
+                android:padding="8dp"
+                android:src="@drawable/ic_share"
+                app:tint="@color/primary" />
+
+        </LinearLayout>
+
+        <!-- Arabic Text -->
+        <TextView
+            android:id="@+id/tvArabicText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:fontFamily="serif"
+            android:gravity="end"
+            android:lineSpacingMultiplier="1.8"
+            android:textColor="@color/text_arabic"
+            android:textDirection="rtl"
+            android:textSize="22sp"
+            tools:text="فَإِنَّ مَعَ الْعُسْرِ يُسْرًا" />
+
+        <!-- Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginVertical="12dp"
+            android:background="@color/divider" />
+
+        <!-- Bangla Translation -->
+        <TextView
+            android:id="@+id/tvBanglaText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:lineSpacingMultiplier="1.5"
+            android:textColor="@color/text_bangla"
+            android:textSize="15sp"
+            tools:text="অবশ্যই কষ্টের সাথে স্বস্তি আছে।" />
+
+        <!-- Reference -->
+        <TextView
+            android:id="@+id/tvReference"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textColor="@color/primary"
+            android:textSize="13sp"
+            android:textStyle="italic"
+            tools:text="সূরা আশ-শারহ ৯৪:৫" />
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

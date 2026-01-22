@@ -40,6 +40,32 @@
 - Search by **meaning/translation**
 - Quick jump to specific Ayah
 
+### 🕌 Daily Ayah Widget & Notification
+
+- **Home Screen Widget** - Beautiful daily ayah on your home screen
+- **Daily Notifications** - Start your day with an inspiring ayah
+- **30+ Curated Ayahs** - Handpicked motivational verses
+- **Customizable Time** - Set your preferred notification time
+- **Bangla Time Display** - সকাল, বিকাল, সন্ধ্যা, রাত
+
+### 🎴 Ayah Card Generator (Viral Sharing!)
+
+- **6 Beautiful Templates** - Islamic Green, Deep Purple, Night Sky, Golden Sunset, Maroon Elegant, Teal Ocean
+- **3 Font Sizes** - Small, Medium, Large for perfect readability
+- **Share to Social Media** - WhatsApp, Facebook, Instagram, and more
+- **Save to Gallery** - Download high-quality ayah cards
+- **Arabic + Bangla** - Complete ayah with translation & reference
+- **Perfect for Viral Marketing** - Users share beautiful cards with app branding!
+
+### 💚 Mood-Based Ayah Finder (Unique Feature!)
+
+- **12 Mood Categories** - Sad, Anxious, Hopeless, Grateful, Angry, Lonely, Fearful, Seeking Guidance, Need Patience, Seeking Forgiveness, Happy, Stressed
+- **48+ Curated Ayahs** - Carefully selected verses for each emotional state
+- **Beautiful UI** - Emoji-based mood selection with colorful cards
+- **Instant Comfort** - Find Quranic guidance based on your feelings
+- **Integrated Sharing** - Tap any ayah to create shareable card
+- **Bangla Experience** - Complete Bangla interface with translations
+
 ### 🎨 Beautiful Islamic UI
 
 - Clean, modern Material Design 3
@@ -58,6 +84,7 @@
 - Subscription management via BdApps
 - OTP-based verification
 - Secure payment flow
+- Easy unsubscription option
 
 ---
 
@@ -74,6 +101,10 @@
 | **ViewBinding**             | Type-safe view access                    |
 | **Material Design 3**       | Modern UI components                     |
 | **ExoPlayer / MediaPlayer** | Audio playback                           |
+| **WorkManager**             | Scheduled notifications                  |
+| **AppWidgetProvider**       | Home screen widget                       |
+| **FileProvider**            | Secure image sharing                     |
+| **MediaStore**              | Gallery image saving                     |
 
 ---
 
@@ -91,7 +122,12 @@ com.temmahadi.amarquran/
 │   ├── viewmodel/       # ViewModels with LiveData
 │   ├── MainActivity     # Surah list screen
 │   ├── SurahDetailActivity  # Ayah display & audio
+│   ├── AyahCardActivity # Shareable card generator
+│   ├── MoodAyahActivity # Mood-based ayah finder
 │   └── SplashActivity   # Beautiful splash screen
+├── mood/                # Mood-based ayah data & models
+├── widget/              # Daily ayah home screen widget
+├── notification/        # Daily ayah notifications
 └── BdApps_Backend/      # Subscription & OTP handling
 ```
 
@@ -138,6 +174,10 @@ com.temmahadi.amarquran/
 | --------------------------------------- | -------------------------- | ----------------------------------- |
 | Beautiful Islamic splash with Bismillah | All 114 Surahs with search | Arabic text with Bangla translation |
 
+| Mood-Based Ayah Finder                | Ayah Card Generator        | Daily Ayah Widget                  |
+| ------------------------------------- | -------------------------- | ---------------------------------- |
+| 12 mood categories with curated ayahs | 6 beautiful card templates | Home screen widget with daily ayah |
+
 ---
 
 ## 🌐 API
@@ -178,6 +218,9 @@ implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
 
 // Splash Screen
 implementation("androidx.core:core-splashscreen:1.0.1")
+
+// WorkManager for notifications
+implementation("androidx.work:work-runtime-ktx:2.9.0")
 ```
 
 ---

@@ -49,6 +49,18 @@
                 android:layout_height="0dp"
                 android:layout_weight="1" />
 
+            <!-- Create Card Button -->
+            <ImageButton
+                android:id="@+id/btnCreateCard"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_ayah_number"
+                android:contentDescription="@string/create_ayah_card"
+                android:padding="8dp"
+                android:src="@drawable/ic_share"
+                app:tint="@color/primary" />
+
             <!-- Play Button for individual Ayah -->
             <ImageButton
                 android:id="@+id/btnPlayAyah"

@@ -105,4 +105,42 @@
     <string name="about_dedication">আমার প্রিয় মা-কে, যাঁকে আমি সবচেয়ে বেশি ভালোবাসি ❤️</string>
     <string name="about_dua">জাযাকাল্লাহু খাইরান</string>
     <string name="about_close">বন্ধ করুন</string>
+    
+    <!-- Widget -->
+    <string name="widget_name">আজকের আয়াত</string>
+    <string name="widget_description">প্রতিদিন একটি অনুপ্রেরণামূলক আয়াত দেখুন আপনার হোম স্ক্রিনে</string>
+    <string name="daily_ayah">আজকের আয়াত</string>
+    
+    <!-- Notifications -->
+    <string name="notification_title">🌙 আজকের আয়াত</string>
+    <string name="notification_settings">নোটিফিকেশন সেটিংস</string>
+    <string name="daily_notification">দৈনিক আয়াত নোটিফিকেশন</string>
+    <string name="notification_time">নোটিফিকেশন সময়</string>
+    <string name="notification_enabled">নোটিফিকেশন চালু করা হয়েছে</string>
+    <string name="notification_disabled">নোটিফিকেশন বন্ধ করা হয়েছে</string>
+    
+    <!-- Ayah Card Generator -->
+    <string name="create_ayah_card">আয়াত কার্ড তৈরি করুন</string>
+    <string name="share_ayah_card">শেয়ার করুন</string>
+    <string name="download_card">ডাউনলোড করুন</string>
+    <string name="download">ডাউনলোড</string>
+    <string name="share">শেয়ার</string>
+    <string name="font_size">ফন্ট সাইজ</string>
+    <string name="small">ছোট</string>
+    <string name="medium">মাঝারি</string>
+    <string name="large">বড়</string>
+    <string name="card_saved">কার্ড গ্যালারিতে সংরক্ষিত হয়েছে ✓</string>
+    <string name="card_save_failed">কার্ড সংরক্ষণ ব্যর্থ হয়েছে</string>
+    <string name="save_failed">সংরক্ষণ ব্যর্থ হয়েছে</string>
+    <string name="share_failed">শেয়ার করতে পারেনি</string>
+    <string name="template">টেমপ্লেট</string>
+    <string name="share_ayah_via">আয়াত শেয়ার করুন</string>
+    
+    <!-- Mood-Based Ayah Finder -->
+    <string name="mood_ayah_title">মন অনুযায়ী আয়াত</string>
+    <string name="mood_ayah_header">আপনার মনের অবস্থা অনুযায়ী\nকুরআনের আয়াত খুঁজুন</string>
+    <string name="mood_ayah_subtitle">কুরআন সব সময়ের জন্য সেরা সান্ত্বনা</string>
+    <string name="mood_question">এখন আপনি কেমন অনুভব করছেন?</string>
+    <string name="mood_tip">প্রতিটি আয়াত সাবধানে নির্বাচিত হয়েছে। আয়াতে ট্যাপ করে সুন্দর কার্ড তৈরি করুন এবং শেয়ার করুন।</string>
+    <string name="mood_feature">মন অনুযায়ী আয়াত</string>
 </resources>

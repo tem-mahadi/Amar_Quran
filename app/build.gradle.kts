@@ -70,6 +70,9 @@ dependencies {
     implementation(libs.coroutines.core)
     implementation(libs.coroutines.android)
     
+    // WorkManager for scheduled notifications
+    implementation("androidx.work:work-runtime-ktx:2.9.0")
+    
     // RecyclerView & CardView
     implementation(libs.recyclerview)
     implementation(libs.cardview)

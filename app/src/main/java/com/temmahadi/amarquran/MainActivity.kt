@@ -17,6 +17,7 @@ import com.temmahadi.amarquran.data.model.Surah
 import com.temmahadi.amarquran.data.remote.RetrofitClient
 import com.temmahadi.amarquran.data.repository.QuranRepository
 import com.temmahadi.amarquran.databinding.ActivityMainBinding
+import com.temmahadi.amarquran.ui.MoodAyahActivity
 import com.temmahadi.amarquran.ui.SurahDetailActivity
 import com.temmahadi.amarquran.ui.adapter.SurahAdapter
 import com.temmahadi.amarquran.ui.viewmodel.SurahListViewModel
@@ -59,6 +60,124 @@ class MainActivity : AppCompatActivity() {
 
         // Unsubscribe button click listener
         binding.btnUnsubscribe.setOnClickListener { showUnsubscribeDialog() }
+
+        // Notification settings button click listener
+        binding.btnNotification.setOnClickListener { showNotificationSettingsDialog() }
+
+        // Mood-Based Ayah button click listener
+        binding.btnMoodAyah.setOnClickListener { openMoodAyahFinder() }
+    }
+
+    /** Open Mood-Based Ayah Finder */
+    private fun openMoodAyahFinder() {
+        val intent = Intent(this, MoodAyahActivity::class.java)
+        startActivity(intent)
+    }
+
+    /** Show Notification Settings Dialog */
+    private fun showNotificationSettingsDialog() {
+        val dialogView = layoutInflater.inflate(R.layout.dialog_notification_settings, null)
+
+        val dialog =
+                AlertDialog.Builder(this, R.style.RoundedDialogTheme).setView(dialogView).create()
+
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+
+        // Get views
+        val switchNotification =
+                dialogView.findViewById<com.google.android.material.switchmaterial.SwitchMaterial>(
+                        R.id.switchNotification
+                )
+        val layoutTimePicker =
+                dialogView.findViewById<android.widget.LinearLayout>(R.id.layoutTimePicker)
+        val tvNotificationTime =
+                dialogView.findViewById<android.widget.TextView>(R.id.tvNotificationTime)
+        val tvPreviewAyah = dialogView.findViewById<android.widget.TextView>(R.id.tvPreviewAyah)
+        val tvPreviewTranslation =
+                dialogView.findViewById<android.widget.TextView>(R.id.tvPreviewTranslation)
+        val btnClose =
+                dialogView.findViewById<com.google.android.material.button.MaterialButton>(
+                        R.id.btnClose
+                )
+
+        // Set current values
+        val isEnabled =
+                com.temmahadi.amarquran.notification.DailyAyahNotificationWorker
+                        .isNotificationEnabled(this)
+        switchNotification.isChecked = isEnabled
+        layoutTimePicker.alpha = if (isEnabled) 1f else 0.5f
+
+        // Get current notification time
+        val prefs = getSharedPreferences("NotificationPrefs", MODE_PRIVATE)
+        val hour = prefs.getInt("notification_hour", 6)
+        val minute = prefs.getInt("notification_minute", 0)
+        tvNotificationTime.text = formatTime(hour, minute)
+
+        // Load daily ayah preview
+        val dailyAyah = com.temmahadi.amarquran.widget.DailyAyahManager.getDailyAyah(this)
+        tvPreviewAyah.text = dailyAyah.arabicText
+        tvPreviewTranslation.text = dailyAyah.banglaTranslation
+
+        // Switch listener
+        switchNotification.setOnCheckedChangeListener { _, isChecked ->
+            com.temmahadi.amarquran.notification.DailyAyahNotificationWorker.setNotificationEnabled(
+                    this,
+                    isChecked
+            )
+            layoutTimePicker.alpha = if (isChecked) 1f else 0.5f
+
+            val message =
+                    if (isChecked) getString(R.string.notification_enabled)
+                    else getString(R.string.notification_disabled)
+            com.google.android.material.snackbar.Snackbar.make(
+                            binding.coordinatorLayout,
+                            message,
+                            com.google.android.material.snackbar.Snackbar.LENGTH_SHORT
+                    )
+                    .show()
+        }
+
+        // Time picker click
+        layoutTimePicker.setOnClickListener {
+            if (!switchNotification.isChecked) return@setOnClickListener
+
+            val timePicker =
+                    android.app.TimePickerDialog(
+                            this,
+                            { _, selectedHour, selectedMinute ->
+                                tvNotificationTime.text = formatTime(selectedHour, selectedMinute)
+                                com.temmahadi.amarquran.notification.DailyAyahNotificationWorker
+                                        .setNotificationTime(this, selectedHour, selectedMinute)
+                            },
+                            hour,
+                            minute,
+                            false
+                    )
+            timePicker.show()
+        }
+
+        // Close button
+        btnClose.setOnClickListener { dialog.dismiss() }
+
+        dialog.show()
+    }
+
+    /** Format time for display in Bangla */
+    private fun formatTime(hour: Int, minute: Int): String {
+        val period =
+                if (hour < 12) "সকাল"
+                else if (hour < 17) "বিকাল" else if (hour < 20) "সন্ধ্যা" else "রাত"
+        val displayHour = if (hour > 12) hour - 12 else if (hour == 0) 12 else hour
+        val banglaDigits = arrayOf("০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯")
+
+        val hourStr = displayHour.toString().map { banglaDigits[it.digitToInt()] }.joinToString("")
+        val minuteStr =
+                minute.toString()
+                        .padStart(2, '0')
+                        .map { banglaDigits[it.digitToInt()] }
+                        .joinToString("")
+
+        return "$period $hourStr:$minuteStr"
     }
 
     /** Show Unsubscribe confirmation dialog */

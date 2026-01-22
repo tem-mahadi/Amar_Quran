@@ -43,4 +43,18 @@
     <!-- Legacy colors (required by system) -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    
+    <!-- Mood Colors -->
+    <color name="mood_sad">#5C6BC0</color>          <!-- Indigo -->
+    <color name="mood_anxious">#7E57C2</color>      <!-- Deep Purple -->
+    <color name="mood_hopeless">#78909C</color>     <!-- Blue Grey -->
+    <color name="mood_grateful">#26A69A</color>     <!-- Teal -->
+    <color name="mood_angry">#EF5350</color>        <!-- Red -->
+    <color name="mood_lonely">#8D6E63</color>       <!-- Brown -->
+    <color name="mood_fearful">#FF7043</color>      <!-- Deep Orange -->
+    <color name="mood_guidance">#42A5F5</color>     <!-- Blue -->
+    <color name="mood_patience">#66BB6A</color>     <!-- Green -->
+    <color name="mood_forgiveness">#AB47BC</color>  <!-- Purple -->
+    <color name="mood_happy">#FFCA28</color>        <!-- Amber -->
+    <color name="mood_stressed">#EC407A</color>     <!-- Pink -->
 </resources>
