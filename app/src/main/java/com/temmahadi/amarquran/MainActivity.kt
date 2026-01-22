@@ -21,32 +21,26 @@ import com.temmahadi.amarquran.ui.SurahDetailActivity
 import com.temmahadi.amarquran.ui.adapter.SurahAdapter
 import com.temmahadi.amarquran.ui.viewmodel.SurahListViewModel
 
-/**
- * Main Activity - Displays list of all 114 Surahs
- * Entry point of the application
- */
+/** Main Activity - Displays list of all 114 Surahs Entry point of the application */
 class MainActivity : AppCompatActivity() {
-    
+
     private lateinit var binding: ActivityMainBinding
-    
+
     // Initialize ViewModel with factory
     private val viewModel: SurahListViewModel by viewModels {
         val database = QuranDatabase.getInstance(applicationContext)
-        val repository = QuranRepository(
-            RetrofitClient.quranApiService,
-            database.surahDao()
-        )
+        val repository = QuranRepository(RetrofitClient.quranApiService, database.surahDao())
         SurahListViewModel.Factory(repository)
     }
-    
+
     private lateinit var surahAdapter: SurahAdapter
     private var allSurahs: List<Surah> = emptyList()
-    
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        
+
         setupToolbar()
         setupRecyclerView()
         setupSwipeRefresh()
@@ -54,125 +48,247 @@ class MainActivity : AppCompatActivity() {
         setupSearch()
         observeViewModel()
     }
-    
-    /**
-     * Setup toolbar
-     */
+
+    /** Setup toolbar */
     private fun setupToolbar() {
         setSupportActionBar(binding.toolbar)
         supportActionBar?.setDisplayShowTitleEnabled(false)
-        
+
         // About button click listener
-        binding.btnAbout.setOnClickListener {
-            showAboutDialog()
-        }
+        binding.btnAbout.setOnClickListener { showAboutDialog() }
+
+        // Unsubscribe button click listener
+        binding.btnUnsubscribe.setOnClickListener { showUnsubscribeDialog() }
     }
-    
-    /**
-     * Show About Dialog with developer credit
-     */
-    private fun showAboutDialog() {
-        val dialogView = layoutInflater.inflate(R.layout.dialog_about, null)
-        
-        val dialog = AlertDialog.Builder(this, R.style.RoundedDialogTheme)
-            .setView(dialogView)
-            .create()
-        
+
+    /** Show Unsubscribe confirmation dialog */
+    private fun showUnsubscribeDialog() {
+        // Check if user is subscribed first
+        if (!com.temmahadi.amarquran.BdApps_Backend.SubscriptionManager.isSubscribed(this)) {
+            com.google.android.material.snackbar.Snackbar.make(
+                            binding.coordinatorLayout,
+                            getString(R.string.not_subscribed),
+                            com.google.android.material.snackbar.Snackbar.LENGTH_SHORT
+                    )
+                    .show()
+            return
+        }
+
+        // Use custom dialog layout
+        val dialogView = layoutInflater.inflate(R.layout.dialog_unsubscribe, null)
+
+        val dialog =
+                AlertDialog.Builder(this, R.style.RoundedDialogTheme).setView(dialogView).create()
+
         // Make the dialog background transparent for rounded corners
         dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
-        
-        // Dismiss on outside click
-        dialog.setCanceledOnTouchOutside(true)
-        
+
+        // Setup button click listeners
+        dialogView.findViewById<com.google.android.material.button.MaterialButton>(R.id.btnCancel)
+                .setOnClickListener { dialog.dismiss() }
+
+        dialogView.findViewById<com.google.android.material.button.MaterialButton>(R.id.btnConfirm)
+                .setOnClickListener {
+                    dialog.dismiss()
+                    performUnsubscribe()
+                }
+
         dialog.show()
     }
-    
-    /**
-     * Setup RecyclerView with adapter
-     */
-    private fun setupRecyclerView() {
-        surahAdapter = SurahAdapter { surah ->
-            onSurahClick(surah)
+
+    /** Perform the unsubscribe API call */
+    private fun performUnsubscribe() {
+        val userMobile =
+                com.temmahadi.amarquran.BdApps_Backend.SubscriptionManager.getUserMobile(this)
+
+        if (userMobile.isNullOrEmpty()) {
+            com.google.android.material.snackbar.Snackbar.make(
+                            binding.coordinatorLayout,
+                            getString(R.string.unsubscribe_failed),
+                            com.google.android.material.snackbar.Snackbar.LENGTH_SHORT
+                    )
+                    .show()
+            return
         }
-        
+
+        // Show loading
+        val loadingSnackbar =
+                com.google.android.material.snackbar.Snackbar.make(
+                        binding.coordinatorLayout,
+                        getString(R.string.unsubscribing),
+                        com.google.android.material.snackbar.Snackbar.LENGTH_INDEFINITE
+                )
+        loadingSnackbar.show()
+
+        // Create unsubscribe request
+        val request = com.temmahadi.amarquran.BdApps_Backend.UnsubscribeRequest(userMobile)
+
+        // Get API service
+        val apiService =
+                com.temmahadi.amarquran.BdApps_Backend.RetrofitClient.getRetrofitInstance()
+                        .create(com.temmahadi.amarquran.BdApps_Backend.ApiService::class.java)
+
+        // Make API call
+        apiService
+                .unsubscribeUser(request)
+                .enqueue(
+                        object :
+                                retrofit2.Callback<
+                                        com.temmahadi.amarquran.BdApps_Backend.UnsubscribeResponse> {
+                            override fun onResponse(
+                                    call:
+                                            retrofit2.Call<
+                                                    com.temmahadi.amarquran.BdApps_Backend.UnsubscribeResponse>,
+                                    response:
+                                            retrofit2.Response<
+                                                    com.temmahadi.amarquran.BdApps_Backend.UnsubscribeResponse>
+                            ) {
+                                loadingSnackbar.dismiss()
+
+                                if (response.isSuccessful) {
+                                    // Clear subscription data
+                                    com.temmahadi.amarquran.BdApps_Backend.SubscriptionManager
+                                            .clearSubscriptionData(this@MainActivity)
+
+                                    com.google.android.material.snackbar.Snackbar.make(
+                                                    binding.coordinatorLayout,
+                                                    getString(R.string.unsubscribe_success),
+                                                    com.google.android.material.snackbar.Snackbar
+                                                            .LENGTH_LONG
+                                            )
+                                            .show()
+                                } else {
+                                    com.google.android.material.snackbar.Snackbar.make(
+                                                    binding.coordinatorLayout,
+                                                    getString(R.string.unsubscribe_failed),
+                                                    com.google.android.material.snackbar.Snackbar
+                                                            .LENGTH_SHORT
+                                            )
+                                            .show()
+                                }
+                            }
+
+                            override fun onFailure(
+                                    call:
+                                            retrofit2.Call<
+                                                    com.temmahadi.amarquran.BdApps_Backend.UnsubscribeResponse>,
+                                    t: Throwable
+                            ) {
+                                loadingSnackbar.dismiss()
+                                com.google.android.material.snackbar.Snackbar.make(
+                                                binding.coordinatorLayout,
+                                                getString(R.string.unsubscribe_failed),
+                                                com.google.android.material.snackbar.Snackbar
+                                                        .LENGTH_SHORT
+                                        )
+                                        .show()
+                            }
+                        }
+                )
+    }
+
+    /** Show About Dialog with developer credit */
+    private fun showAboutDialog() {
+        val dialogView = layoutInflater.inflate(R.layout.dialog_about, null)
+
+        val dialog =
+                AlertDialog.Builder(this, R.style.RoundedDialogTheme).setView(dialogView).create()
+
+        // Make the dialog background transparent for rounded corners
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+
+        // Dismiss on outside click
+        dialog.setCanceledOnTouchOutside(true)
+
+        dialog.show()
+    }
+
+    /** Setup RecyclerView with adapter */
+    private fun setupRecyclerView() {
+        surahAdapter = SurahAdapter { surah -> onSurahClick(surah) }
+
         binding.rvSurahList.apply {
             layoutManager = LinearLayoutManager(this@MainActivity)
             adapter = surahAdapter
             setHasFixedSize(true)
-            
+
             // Optimize for performance on low-end devices
             setItemViewCacheSize(20)
         }
     }
-    
-    /**
-     * Setup pull-to-refresh
-     */
+
+    /** Setup pull-to-refresh */
     private fun setupSwipeRefresh() {
         binding.swipeRefresh.apply {
-            setColorSchemeResources(
-                R.color.primary,
-                R.color.accent,
-                R.color.primary_dark
-            )
+            setColorSchemeResources(R.color.primary, R.color.accent, R.color.primary_dark)
             setOnRefreshListener {
                 surahAdapter.resetAnimations()
                 viewModel.refreshSurahs()
             }
         }
     }
-    
-    /**
-     * Setup retry button for error state
-     */
+
+    /** Setup retry button for error state */
     private fun setupRetryButton() {
-        binding.btnRetry.setOnClickListener {
-            viewModel.loadSurahs()
-        }
+        binding.btnRetry.setOnClickListener { viewModel.loadSurahs() }
     }
-    
-    /**
-     * Setup search functionality
-     */
+
+    /** Setup search functionality */
     private fun setupSearch() {
         // Text change listener for real-time search
-        binding.etSearch.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-            
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                val query = s?.toString()?.trim() ?: ""
-                filterSurahs(query)
-                binding.ivClearSearch.isVisible = query.isNotEmpty()
-            }
-            
-            override fun afterTextChanged(s: Editable?) {}
-        })
-        
+        binding.etSearch.addTextChangedListener(
+                object : TextWatcher {
+                    override fun beforeTextChanged(
+                            s: CharSequence?,
+                            start: Int,
+                            count: Int,
+                            after: Int
+                    ) {}
+
+                    override fun onTextChanged(
+                            s: CharSequence?,
+                            start: Int,
+                            before: Int,
+                            count: Int
+                    ) {
+                        val query = s?.toString()?.trim() ?: ""
+                        filterSurahs(query)
+                        binding.ivClearSearch.isVisible = query.isNotEmpty()
+                    }
+
+                    override fun afterTextChanged(s: Editable?) {}
+                }
+        )
+
         // Handle keyboard search action
         binding.etSearch.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_SEARCH) {
                 // Hide keyboard
-                val imm = getSystemService(INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager
+                val imm =
+                        getSystemService(INPUT_METHOD_SERVICE) as
+                                android.view.inputmethod.InputMethodManager
                 imm.hideSoftInputFromWindow(binding.etSearch.windowToken, 0)
                 true
             } else {
                 false
             }
         }
-        
+
         // Clear search button
         binding.ivClearSearch.setOnClickListener {
             binding.etSearch.setText("")
             binding.etSearch.clearFocus()
             // Hide keyboard
-            val imm = getSystemService(INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager
+            val imm =
+                    getSystemService(INPUT_METHOD_SERVICE) as
+                            android.view.inputmethod.InputMethodManager
             imm.hideSoftInputFromWindow(binding.etSearch.windowToken, 0)
         }
     }
-    
+
     /**
-     * Filter surahs based on search query
-     * Supports searching by: Surah number, Arabic name, English name, English name translation
+     * Filter surahs based on search query Supports searching by: Surah number, Arabic name, English
+     * name, English name translation
      */
     private fun filterSurahs(query: String) {
         if (query.isEmpty()) {
@@ -181,20 +297,21 @@ class MainActivity : AppCompatActivity() {
             binding.rvSurahList.visibility = View.VISIBLE
             return
         }
-        
-        val filteredList = allSurahs.filter { surah ->
-            // Search by number
-            surah.number.toString() == query ||
-            // Search by Arabic name
-            surah.name.contains(query, ignoreCase = true) ||
-            // Search by English name
-            surah.englishName.contains(query, ignoreCase = true) ||
-            // Search by English name translation (meaning)
-            surah.englishNameTranslation.contains(query, ignoreCase = true)
-        }
-        
+
+        val filteredList =
+                allSurahs.filter { surah ->
+                    // Search by number
+                    surah.number.toString() == query ||
+                            // Search by Arabic name
+                            surah.name.contains(query, ignoreCase = true) ||
+                            // Search by English name
+                            surah.englishName.contains(query, ignoreCase = true) ||
+                            // Search by English name translation (meaning)
+                            surah.englishNameTranslation.contains(query, ignoreCase = true)
+                }
+
         surahAdapter.submitList(filteredList)
-        
+
         if (filteredList.isEmpty()) {
             binding.noResultsLayout.visibility = View.VISIBLE
             binding.rvSurahList.visibility = View.GONE
@@ -203,10 +320,8 @@ class MainActivity : AppCompatActivity() {
             binding.rvSurahList.visibility = View.VISIBLE
         }
     }
-    
-    /**
-     * Observe ViewModel LiveData
-     */
+
+    /** Observe ViewModel LiveData */
     private fun observeViewModel() {
         viewModel.surahList.observe(this) { resource ->
             when (resource) {
@@ -244,31 +359,29 @@ class MainActivity : AppCompatActivity() {
                         } else {
                             showError(resource.message ?: getString(R.string.error_unknown))
                         }
-                    } ?: run {
-                        showError(resource.message ?: getString(R.string.error_unknown))
                     }
+                            ?: run {
+                                showError(resource.message ?: getString(R.string.error_unknown))
+                            }
                 }
             }
         }
     }
-    
-    /**
-     * Handle Surah item click
-     */
+
+    /** Handle Surah item click */
     private fun onSurahClick(surah: Surah) {
-        val intent = Intent(this, SurahDetailActivity::class.java).apply {
-            putExtra(SurahDetailActivity.EXTRA_SURAH_NUMBER, surah.number)
-            putExtra(SurahDetailActivity.EXTRA_SURAH_NAME_ARABIC, surah.name)
-            putExtra(SurahDetailActivity.EXTRA_SURAH_NAME_ENGLISH, surah.englishName)
-        }
+        val intent =
+                Intent(this, SurahDetailActivity::class.java).apply {
+                    putExtra(SurahDetailActivity.EXTRA_SURAH_NUMBER, surah.number)
+                    putExtra(SurahDetailActivity.EXTRA_SURAH_NAME_ARABIC, surah.name)
+                    putExtra(SurahDetailActivity.EXTRA_SURAH_NAME_ENGLISH, surah.englishName)
+                }
         startActivity(intent)
         // Subtle slide animation
         overridePendingTransition(android.R.anim.slide_in_left, android.R.anim.fade_out)
     }
-    
-    /**
-     * Show loading state
-     */
+
+    /** Show loading state */
     private fun showLoading(showFullLoader: Boolean) {
         binding.swipeRefresh.isRefreshing = true
         if (showFullLoader) {
@@ -277,43 +390,36 @@ class MainActivity : AppCompatActivity() {
             binding.errorLayout.visibility = View.GONE
         }
     }
-    
-    /**
-     * Hide loading state
-     */
+
+    /** Hide loading state */
     private fun hideLoading() {
         binding.swipeRefresh.isRefreshing = false
         binding.loadingLayout.visibility = View.GONE
     }
-    
-    /**
-     * Show content (RecyclerView)
-     */
+
+    /** Show content (RecyclerView) */
     private fun showContent() {
         binding.rvSurahList.visibility = View.VISIBLE
         binding.loadingLayout.visibility = View.GONE
         binding.errorLayout.visibility = View.GONE
         binding.noResultsLayout.visibility = View.GONE
     }
-    
-    /**
-     * Show error state
-     */
+
+    /** Show error state */
     private fun showError(message: String) {
         binding.errorLayout.visibility = View.VISIBLE
         binding.tvErrorMessage.text = message
         binding.rvSurahList.visibility = View.GONE
         binding.loadingLayout.visibility = View.GONE
     }
-    
-    /**
-     * Show error as Snackbar when data is available
-     */
+
+    /** Show error as Snackbar when data is available */
     private fun showErrorSnackbar(message: String) {
         com.google.android.material.snackbar.Snackbar.make(
-            binding.coordinatorLayout,
-            message,
-            com.google.android.material.snackbar.Snackbar.LENGTH_LONG
-        ).show()
+                        binding.coordinatorLayout,
+                        message,
+                        com.google.android.material.snackbar.Snackbar.LENGTH_LONG
+                )
+                .show()
     }
 }

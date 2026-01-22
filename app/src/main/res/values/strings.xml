@@ -81,6 +81,17 @@
     <string name="verify_otp">যাচাই করুন</string>
     <string name="bdapps_powered">Powered by BdApps</string>
     
+    <!-- Unsubscribe -->
+    <string name="unsubscribe">আনসাবস্ক্রাইব</string>
+    <string name="unsubscribe_title">আনসাবস্ক্রাইব করুন</string>
+    <string name="unsubscribe_message">আপনি কি নিশ্চিত যে আপনি আমার কুরআন অ্যাপ থেকে আনসাবস্ক্রাইব করতে চান?\n\nআনসাবস্ক্রাইব করলে আপনাকে আবার সাবস্ক্রাইব করতে হবে।</string>
+    <string name="unsubscribe_confirm">হ্যাঁ, আনসাবস্ক্রাইব করুন</string>
+    <string name="unsubscribe_cancel">না, থাকুন</string>
+    <string name="unsubscribe_success">সফলভাবে আনসাবস্ক্রাইব হয়েছে</string>
+    <string name="unsubscribe_failed">আনসাবস্ক্রাইব ব্যর্থ হয়েছে। আবার চেষ্টা করুন।</string>
+    <string name="unsubscribing">আনসাবস্ক্রাইব হচ্ছে…</string>
+    <string name="not_subscribed">আপনি এখনো সাবস্ক্রাইব করেননি</string>
+    
     <!-- About/Credit -->
     <string name="about_title">আমার কুরআন</string>
     <string name="about_version">সংস্করণ 1.0</string>
