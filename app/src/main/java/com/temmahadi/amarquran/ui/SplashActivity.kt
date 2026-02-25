@@ -37,20 +37,20 @@ class SplashActivity : AppCompatActivity() {
      * Check subscription status and navigate accordingly
      */
     private fun checkSubscriptionAndNavigate() {
-//        try {
-//            if (SubscriptionManager.isSubscribed(this)) {
-//                // User is already subscribed, go directly to main activity
-//                navigateToMain()
-//            } else {
-//                // User is not subscribed, go to mobile number activity for login
-//                navigateToLogin()
-//            }
-//        } catch (e: Exception) {
-//            e.printStackTrace()
-//            // Fallback: go to MainActivity if there's any error
+        try {
+            if (SubscriptionManager.isSubscribed(this)) {
+                // User is already subscribed, go directly to main activity
+                navigateToMain()
+            } else {
+                // User is not subscribed, go to mobile number activity for login
+                navigateToLogin()
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+            // Fallback: go to MainActivity if there's any error
             navigateToMain()
         }
-//    }
+    }
     
     /**
      * Navigate to MainActivity with transition animation
