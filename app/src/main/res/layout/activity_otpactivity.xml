@@ -89,7 +89,7 @@
 
                 <EditText
                     android:id="@+id/tvEnterOTP1"
-                    android:layout_width="48dp"
+                    android:layout_width="36dp"
                     android:layout_height="56dp"
                     android:layout_marginHorizontal="4dp"
                     android:background="@drawable/bg_otp_input"
@@ -102,7 +102,7 @@
 
                 <EditText
                     android:id="@+id/tvEnterOTP2"
-                    android:layout_width="48dp"
+                    android:layout_width="36dp"
                     android:layout_height="56dp"
                     android:layout_marginHorizontal="4dp"
                     android:background="@drawable/bg_otp_input"
@@ -115,7 +115,7 @@
 
                 <EditText
                     android:id="@+id/tvEnterOTP3"
-                    android:layout_width="48dp"
+                    android:layout_width="36dp"
                     android:layout_height="56dp"
                     android:layout_marginHorizontal="4dp"
                     android:background="@drawable/bg_otp_input"
@@ -128,7 +128,7 @@
 
                 <EditText
                     android:id="@+id/tvEnterOTP4"
-                    android:layout_width="48dp"
+                    android:layout_width="36dp"
                     android:layout_height="56dp"
                     android:layout_marginHorizontal="4dp"
                     android:background="@drawable/bg_otp_input"
@@ -141,7 +141,7 @@
 
                 <EditText
                     android:id="@+id/tvEnterOTP5"
-                    android:layout_width="48dp"
+                    android:layout_width="36dp"
                     android:layout_height="56dp"
                     android:layout_marginHorizontal="4dp"
                     android:background="@drawable/bg_otp_input"
@@ -154,7 +154,7 @@
 
                 <EditText
                     android:id="@+id/tvEnterOTP6"
-                    android:layout_width="48dp"
+                    android:layout_width="36dp"
                     android:layout_height="56dp"
                     android:layout_marginHorizontal="4dp"
                     android:background="@drawable/bg_otp_input"

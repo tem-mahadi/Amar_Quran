@@ -239,8 +239,16 @@ class MainActivity : AppCompatActivity() {
                 )
         loadingSnackbar.show()
 
-        // Create unsubscribe request
-        val request = com.temmahadi.amarquran.BdApps_Backend.UnsubscribeRequest(userMobile)
+        // Format mobile number for BDApps API (requires 88 country code prefix)
+        val formattedMobile =
+                when {
+                    userMobile.startsWith("88") -> userMobile
+                    userMobile.startsWith("0") -> "88$userMobile"
+                    else -> "880$userMobile"
+                }
+
+        // Create unsubscribe request with properly formatted number
+        val request = com.temmahadi.amarquran.BdApps_Backend.UnsubscribeRequest(formattedMobile)
 
         // Get API service
         val apiService =
@@ -264,18 +272,48 @@ class MainActivity : AppCompatActivity() {
                             ) {
                                 loadingSnackbar.dismiss()
 
-                                if (response.isSuccessful) {
-                                    // Clear subscription data
-                                    com.temmahadi.amarquran.BdApps_Backend.SubscriptionManager
-                                            .clearSubscriptionData(this@MainActivity)
+                                if (response.isSuccessful && response.body() != null) {
+                                    val unsubscribeResponse = response.body()!!
 
-                                    com.google.android.material.snackbar.Snackbar.make(
-                                                    binding.coordinatorLayout,
-                                                    getString(R.string.unsubscribe_success),
-                                                    com.google.android.material.snackbar.Snackbar
-                                                            .LENGTH_LONG
-                                            )
-                                            .show()
+                                    // Check if unsubscribe was successful (S1000 status code)
+                                    if (unsubscribeResponse.statusCode == "S1000") {
+                                        // Clear subscription data
+                                        com.temmahadi.amarquran.BdApps_Backend.SubscriptionManager
+                                                .clearSubscriptionData(this@MainActivity)
+
+                                        android.widget.Toast.makeText(
+                                                        this@MainActivity,
+                                                        getString(R.string.unsubscribe_success),
+                                                        android.widget.Toast.LENGTH_LONG
+                                                )
+                                                .show()
+
+                                        // Navigate to subscription screen
+                                        val intent =
+                                                Intent(
+                                                        this@MainActivity,
+                                                        com.temmahadi.amarquran.BdApps_Backend
+                                                                        .MobileNumberActivity::class
+                                                                .java
+                                                )
+                                        intent.flags =
+                                                Intent.FLAG_ACTIVITY_NEW_TASK or
+                                                        Intent.FLAG_ACTIVITY_CLEAR_TASK
+                                        startActivity(intent)
+                                        finish()
+                                    } else {
+                                        // Show error message from server
+                                        val errorMessage =
+                                                unsubscribeResponse.statusDetail
+                                                        ?: getString(R.string.unsubscribe_failed)
+                                        com.google.android.material.snackbar.Snackbar.make(
+                                                        binding.coordinatorLayout,
+                                                        errorMessage,
+                                                        com.google.android.material.snackbar
+                                                                .Snackbar.LENGTH_LONG
+                                                )
+                                                .show()
+                                    }
                                 } else {
                                     com.google.android.material.snackbar.Snackbar.make(
                                                     binding.coordinatorLayout,
