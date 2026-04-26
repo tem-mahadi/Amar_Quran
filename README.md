@@ -146,7 +146,7 @@ com.temmahadi.amarquran/
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/yourusername/AmarQuran.git
+   git clone https://github.com/tem-mahadi/AmarQuran.git
    ```
 
 2. **Open in Android Studio**
